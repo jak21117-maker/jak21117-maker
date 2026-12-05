@@ -8,7 +8,7 @@ Indie developer focused on making awkward networking problems disappear. I build
 - Interests: data-plane engineering (WinDivert, native lwIP, Wintun), SOCKS5, Android VPN services, Wi-Fi Direct, reproducible builds, native C++ on Win32.
 - I care about verifiable software: pinned binary hashes, CI-built releases, published checksums.
 
-## Spotlight: LinkHelm-exp — now at beta0.4.0
+## Spotlight: LinkHelm-exp — now at v0.6.0
 
 [![Release](https://img.shields.io/github/v/release/jak21117-maker/LinkHelm-exp?label=release&color=2ea44f)](https://github.com/jak21117-maker/LinkHelm-exp/releases/latest)
 [![License](https://img.shields.io/github/license/jak21117-maker/LinkHelm-exp?color=blue)](https://github.com/jak21117-maker/LinkHelm-exp/blob/main/LICENSE)
@@ -21,8 +21,9 @@ What makes the exp branch different:
 
 - **No virtual adapter** — a WinDivert NETWORK-layer filter captures TCP/UDP in flight and reflects it to a local SOCKS5 listener; the phone-side SOCKS5 host endpoint is 100% identical to the mainline app
 - **Clean machine, clean exit** — no routes added, no NCSI probe changes, no registry surgery; Stop is a WinDivert session close and an RST sweep
-- **CI-built and verified** — self-test (17 assertions) runs on the release runner, APK signed with the same developer identity as the mainline app, checksum manifest on every release
-- **Quiet logs** — per-flow logging off by default; one aggregate stats line every 30 s, all runtime logs English
+- **Unified DNS scheduling (v0.6.0)** — one shared DNS entry point on each side for query building, reply matching and probing; target-side failures are counted separately from proxy-link errors and a cancelled dial is never a failed connection
+- **Efficient and quiet** — shared child-process runner, table-driven stats and reused UI resources; one concise aggregate stats line by default, with detailed reasons available in verbose logs
+- **Verified** — self-test 43/43 plus relay-policy tests 15/15; APK signed with the same developer identity as the mainline app; checksum manifest on every release
 
 ---
 
