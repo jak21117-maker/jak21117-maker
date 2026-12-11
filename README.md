@@ -5,6 +5,7 @@
 Indie developer focused on making awkward networking problems disappear. I build small, self-contained tools that run entirely on your own hardware — no cloud, no accounts, no telemetry in the data path.
 
 - Currently building **[LinkHelm-exp](https://github.com/jak21117-maker/LinkHelm-exp)** — transparent proxying without a virtual adapter: WinDivert + SOCKS5 reflection, sharing an Android phone's connection over Wi-Fi Direct to a Windows PC.
+- Also iterating on **[LinkHelm-WFP](https://github.com/jak21117-maker/LinkHelm-WFP)** — an experimental branch derived from LinkHelm and LinkHelm-exp.
 - Interests: data-plane engineering (WinDivert, native lwIP, Wintun), SOCKS5, Android VPN services, Wi-Fi Direct, reproducible builds, native C++ on Win32.
 - I care about verifiable software: pinned binary hashes, CI-built releases, published checksums.
 
