@@ -9,7 +9,7 @@ Indie developer focused on making awkward networking problems disappear. I build
 - Interests: data-plane engineering (WinDivert, native lwIP, Wintun), SOCKS5, Android VPN services, Wi-Fi Direct, reproducible builds, native C++ on Win32.
 - I care about verifiable software: pinned binary hashes, CI-built releases, published checksums.
 
-## Spotlight: LinkHelm-exp — now at v0.8.0
+## Spotlight: LinkHelm-exp — now at v1.0.0
 
 [![Release](https://img.shields.io/github/v/release/jak21117-maker/LinkHelm-exp?label=release&color=2ea44f)](https://github.com/jak21117-maker/LinkHelm-exp/releases/latest)
 [![License](https://img.shields.io/github/license/jak21117-maker/LinkHelm-exp?color=blue)](https://github.com/jak21117-maker/LinkHelm-exp/blob/main/LICENSE)
@@ -21,14 +21,15 @@ Indie developer focused on making awkward networking problems disappear. I build
 What makes the exp branch different:
 
 - **No virtual adapter** — a WinDivert NETWORK-layer filter captures TCP/UDP in flight and reflects it to a local SOCKS5 listener; the phone-side SOCKS5 host keeps the same RFC 1929 authenticated endpoint
+- **One data plane (dial + IO)** — the serial SOCKS5 handshake is the only handshake implementation; six shared WSAPoll workers on Windows, NIO Selector groups on Android, one bounded dial executor on each end
 - **Clean machine, clean exit** — no route table changes, no NCSI probe changes, no registry surgery; a confirmed link loss requests one manager-owned stop and **never auto-reconnects**
-- **SOCKS5 only** — the experimental three-channel Mux transport was removed; one bounded relay design on both ends (Windows 6×50 shared WSAPoll workers, Android 10×50 / 20×50 NIO Selector pools), with a shared bounded dial executor
-- **Efficient and quiet** — in-app DNS with pooled pre-check and absolute deadlines, cancellable I/O, bounded UI log queues, 5-second in-place status, detailed diagnostics opt-in
-- **Verified** — selftest 62/62, relay policy 14/14, I/O pool 17 groups on real Windows sockets; APK signed with the same developer identity as the mainline app; checksum manifest on every release
+- **Hardened in v1.0.0** — generation-tagged IO tickets, bounded DNS executor, per-IP brute-force guards that release resources, HTTP bodies validated and streamed with a 32 MiB cap, one documented UDP lifetime ladder on both ends
+- **Verified** — 9 Windows suites green (including a new real file-transfer loopback test), 19/19 Android JVM regression groups, APK signed with the same developer identity as the mainline app, checksum manifest on every release
 
 ---
 
 ## LinkHelm (mainline) — now at stable 1.1.3
+ — now at stable 1.1.3
 
 [![Release](https://img.shields.io/github/v/release/jak21117-maker/LinkHelm?label=release&color=2ea44f)](https://github.com/jak21117-maker/LinkHelm/releases/latest)
 [![License](https://img.shields.io/github/license/jak21117-maker/LinkHelm?color=blue)](https://github.com/jak21117-maker/LinkHelm/blob/main/LICENSE)
