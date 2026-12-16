@@ -6,8 +6,25 @@ Indie developer focused on making awkward networking problems disappear. I build
 
 - Currently building **[LinkHelm-exp](https://github.com/jak21117-maker/LinkHelm-exp)** — transparent proxying without a virtual adapter: WinDivert + SOCKS5 reflection, sharing an Android phone's connection over Wi-Fi Direct to a Windows PC.
 - Also iterating on **[LinkHelm-WFP](https://github.com/jak21117-maker/LinkHelm-WFP)** — the same phone-to-PC sharing taken into the kernel: a self-built WFP connect-redirect callout replaces WinDivert, with no virtual adapter, no route or DNS changes. **v0.3.0** (stable, no beta) passed a VM acceptance run (30/30 driver load-unload cycles, zero blue screens, real-traffic data plane verified) — still experimental, so run it in a VM or on a spare machine; the test-signed driver needs a one-time self-sign setup on each machine.
+- Newest branch: **[LinkHelm-UM](https://github.com/jak21117-maker/LinkHelm-UM)** — the driver-free answer: a pure user-mode active proxy. A local SOCKS5 gateway (TCP CONNECT + UDP ASSOCIATE) relays explicitly-proxied apps through the same phone host; **no kernel component at all** — no .sys, no WinDivert/WFP, no virtual adapter, no admin rights, standard Winsock only. Trade-off by design: only proxy-aware apps are covered. **beta0.2.0** VM-verified end-to-end (TCP data plane + real DNS answers through the UDP tunnel, selftest 12/12).
 - Interests: data-plane engineering (WinDivert, native lwIP, Wintun), SOCKS5, Android VPN services, Wi-Fi Direct, reproducible builds, native C++ on Win32.
 - I care about verifiable software: pinned binary hashes, CI-built releases, published checksums.
+
+## Spotlight: LinkHelm-UM — the no-driver branch
+
+[![Release](https://img.shields.io/github/v/release/jak21117-maker/LinkHelm-UM?include_prereleases&label=release&color=2ea44f)](https://github.com/jak21117-maker/LinkHelm-UM/releases)
+[![License](https://img.shields.io/github/license/jak21117-maker/LinkHelm-UM?color=blue)](https://github.com/jak21117-maker/LinkHelm-UM/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows-lightgrey)](https://github.com/jak21117-maker/LinkHelm-UM)
+
+> **Same phone-to-PC sharing, zero kernel involvement: the Windows side stops capturing traffic and asks apps to cooperate instead.**
+
+- **Pure user-mode** — a local SOCKS5 listener on `127.0.0.1:1080`; apps with a proxy setting connect voluntarily; nothing is intercepted, injected or hooked
+- **TCP + UDP** — RFC 1929 authenticated TCP CONNECT plus RFC 1928 UDP ASSOCIATE (FRAG 0, loopback-only, idle-reclaimed)
+- **Domains resolved by the phone** — targets stay `ATYP 0x03` end-to-end; the PC never calls the system resolver, so DNS/routes/system proxy are untouched
+- **Honest states** — `LISTEN_READY / AUTH_OK / TCP_DATA_OK / UDP_DATA_OK / STOPPED`; a handshake is never shown as "online" without a real egress probe
+- **beta0.2.0 verified** — selftest 12/12, live TCP data plane green, real DNS answers through the UDP tunnel; statically linked EXE, SHA-256 manifest on the release
+
+---
 
 ## Spotlight: LinkHelm-exp — now at v1.0.0
 
@@ -50,6 +67,6 @@ Highlights:
 ## Contact
 
 - Email: **jak21117@gmail.com**
-- Issues and bug reports: [LinkHelm issues](https://github.com/jak21117-maker/LinkHelm/issues) · [LinkHelm-exp issues](https://github.com/jak21117-maker/LinkHelm-exp/issues)
+- Issues and bug reports: [LinkHelm issues](https://github.com/jak21117-maker/LinkHelm/issues) · [LinkHelm-exp issues](https://github.com/jak21117-maker/LinkHelm-exp/issues) · [LinkHelm-UM issues](https://github.com/jak21117-maker/LinkHelm-UM/issues)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f6feb,16:58a6ff,100:a371f7&height=100&section=footer" width="100%"/>
