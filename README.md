@@ -5,7 +5,7 @@
 Indie developer focused on making awkward networking problems disappear. I build small, self-contained tools that run entirely on your own hardware — no cloud, no accounts, no telemetry in the data path.
 
 - Currently building **[LinkHelm-exp](https://github.com/jak21117-maker/LinkHelm-exp)** — transparent proxying without a virtual adapter: WinDivert + SOCKS5 reflection, sharing an Android phone's connection over Wi-Fi Direct to a Windows PC.
-- Also iterating on **[LinkHelm-WFP](https://github.com/jak21117-maker/LinkHelm-WFP)** — the same phone-to-PC sharing taken into the kernel: a self-built WFP connect-redirect callout replaces WinDivert, with no virtual adapter, no route or DNS changes. **beta0.2.4** passed a VM acceptance run (30/30 driver load-unload cycles, zero blue screens, real-traffic data plane verified) — still experimental, so run it in a VM or on a spare machine; the test-signed driver needs a one-time self-sign setup on each machine.
+- Also iterating on **[LinkHelm-WFP](https://github.com/jak21117-maker/LinkHelm-WFP)** — the same phone-to-PC sharing taken into the kernel: a self-built WFP connect-redirect callout replaces WinDivert, with no virtual adapter, no route or DNS changes. **v0.3.0** (stable, no beta) passed a VM acceptance run (30/30 driver load-unload cycles, zero blue screens, real-traffic data plane verified) — still experimental, so run it in a VM or on a spare machine; the test-signed driver needs a one-time self-sign setup on each machine.
 - Interests: data-plane engineering (WinDivert, native lwIP, Wintun), SOCKS5, Android VPN services, Wi-Fi Direct, reproducible builds, native C++ on Win32.
 - I care about verifiable software: pinned binary hashes, CI-built releases, published checksums.
 
@@ -29,7 +29,6 @@ What makes the exp branch different:
 ---
 
 ## LinkHelm (mainline) — now at stable 1.1.3
- — now at stable 1.1.3
 
 [![Release](https://img.shields.io/github/v/release/jak21117-maker/LinkHelm?label=release&color=2ea44f)](https://github.com/jak21117-maker/LinkHelm/releases/latest)
 [![License](https://img.shields.io/github/license/jak21117-maker/LinkHelm?color=blue)](https://github.com/jak21117-maker/LinkHelm/blob/main/LICENSE)
